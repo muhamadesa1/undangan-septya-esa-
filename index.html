@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wedding of Septya &amp; Esa</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --burgundy: #6b212c;
+      --burgundy-dark: #4a141c;
+      --burgundy-light: #8f3340;
+      --blush: #f9ebe9;
+      --blush-card: #fff8f7;
+      --gold: #c89d6c;
+      --text-dark: #3a2326;
+      --text-muted: #6e5256;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--blush);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+    .font-serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .app-wrapper {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .left-showcase {
+      display: none;
+    }
+
+    @media (min-width: 992px) {
+      .left-showcase {
+        display: flex;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 62%;
+        height: 100vh;
+        background: #1a1a1a;
+        overflow: hidden;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        text-align: center;
+        padding: 4rem 2rem;
+        color: #fff;
+        z-index: 1;
+      }
+
+      .left-showcase img.bg-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 20%;
+        filter: grayscale(100%) contrast(1.08) brightness(0.62);
+        transition: transform 8s ease;
+      }
+
+      .left-showcase:hover img.bg-photo {
+        transform: scale(1.04);
+      }
+
+      .left-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(20, 8, 10, 0.85) 0%, rgba(20, 8, 10, 0.2) 55%, rgba(20, 8, 10, 0.4) 100%);
+      }
+
+      .left-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .left-content p.subtitle {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.45rem;
+        letter-spacing: 2px;
+        margin-bottom: 0.4rem;
+        color: #f3dcd9;
+      }
+
+      .left-content h1 {
+        font-size: 4.5rem;
+        font-weight: 400;
+        line-height: 1.1;
+        text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+        margin-bottom: 0.8rem;
+      }
+
+      .left-content p.date-label {
+        font-size: 1rem;
+        letter-spacing: 2px;
+        color: #e8c7c3;
+      }
+
+      .right-panel {
+        margin-left: 62%;
+        width: 38%;
+        min-height: 100vh;
+        position: relative;
+        background: var(--blush);
+        box-shadow: -8px 0 30px rgba(74, 20, 28, 0.12);
+      }
+    }
+
+    @media (max-width: 991px) {
+      .right-panel {
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto;
+        min-height: 100vh;
+        position: relative;
+        background: var(--blush);
+        box-shadow: 0 0 25px rgba(0, 0, 0, 0.08);
+      }
+    }
+
+    /* ================= COVER / ENVELOPE SCREEN ================= */
+    #cover-screen {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100vh;
+      background: radial-gradient(circle at top, #fff6f5 0%, #f5dfdc 100%);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2.2rem 1.5rem 2.5rem;
+      text-align: center;
+      transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s;
+      overflow: hidden;
+    }
+
+    .cover-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      opacity: 0.22;
+      filter: grayscale(40%) contrast(1.05);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .cover-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 246, 245, 0.72) 0%,
+        rgba(249, 235, 233, 0.62) 50%,
+        rgba(245, 223, 220, 0.82) 100%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cover-header,
+    .envelope-container,
+    .guest-box {
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (min-width: 992px) {
+      #cover-screen {
+        width: 38%;
+      }
+    }
+
+    @media (max-width: 991px) {
+      #cover-screen {
+        max-width: 500px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      #cover-screen.opened {
+        transform: translate(-50%, -100%);
+      }
+    }
+
+    #cover-screen.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cover-header p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      color: var(--burgundy);
+      letter-spacing: 1px;
+    }
+
+    .cover-header h2 {
+      font-size: 2.8rem;
+      color: var(--burgundy);
+      font-weight: 400;
+      margin-top: 0.2rem;
+    }
+
+    .envelope-container {
+      position: relative;
+      width: 270px;
+      height: 250px;
+      margin: 1.5rem auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .envelope-back {
+      position: absolute;
+      bottom: 10px;
+      width: 250px;
+      height: 185px;
+      background: var(--burgundy-dark);
+      border-radius: 6px;
+      box-shadow: 0 15px 30px rgba(74, 20, 28, 0.25);
+    }
+
+    .envelope-flap-top {
+      position: absolute;
+      top: 12px;
+      width: 0;
+      height: 0;
+      border-left: 125px solid transparent;
+      border-right: 125px solid transparent;
+      border-bottom: 65px solid var(--burgundy-dark);
+    }
+
+    .photo-card {
+      position: relative;
+      width: 145px;
+      height: 165px;
+      background: #fff;
+      padding: 8px 8px 22px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      transform: rotate(-8deg) translateY(-18px);
+      z-index: 2;
+      transition: transform 0.5s ease;
+    }
+
+    .envelope-container:hover .photo-card {
+      transform: rotate(-4deg) translateY(-26px);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      filter: grayscale(100%) contrast(1.1);
+    }
+
+    .envelope-front-left {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      width: 0;
+      height: 0;
+      border-top: 90px solid transparent;
+      border-left: 135px solid var(--burgundy);
+      border-bottom: 70px solid var(--burgundy);
+      border-bottom-left-radius: 6px;
+      z-index: 3;
+    }
+
+    .envelope-front-right {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      width: 0;
+      height: 0;
+      border-top: 90px solid transparent;
+      border-right: 135px solid #7c2734;
+      border-bottom: 70px solid #7c2734;
+      border-bottom-right-radius: 6px;
+      z-index: 3;
+    }
+
+    .wax-seal {
+      position: absolute;
+      bottom: 58px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #e6c6c2, #b98b87);
+      border: 4px solid #d7aba7;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Great Vibes', cursive;
+      color: var(--burgundy-dark);
+      font-size: 1.2rem;
+    }
+
+    .deco-butterfly-left {
+      position: absolute;
+      left: -8px;
+      top: 95px;
+      font-size: 1.8rem;
+      transform: rotate(-20deg);
+      z-index: 5;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.2));
+    }
+
+    .deco-butterfly-right {
+      position: absolute;
+      right: -6px;
+      top: 85px;
+      font-size: 1.6rem;
+      transform: rotate(18deg);
+      z-index: 5;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.2));
+    }
+
+    .deco-flower-bottom {
+      position: absolute;
+      bottom: -8px;
+      right: 12px;
+      font-size: 2.2rem;
+      z-index: 5;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+    }
+
+    .guest-box {
+      margin-top: 0.5rem;
+    }
+
+    .guest-box p.kepada {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .guest-box h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      margin-bottom: 1.2rem;
+    }
+
+    .btn-open {
+      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+      color: #fff;
+      border: none;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(107, 33, 44, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-open:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(107, 33, 44, 0.45);
+    }
+
+    /* ================= MAIN INVITATION CONTENT ================= */
+    #main-content {
+      padding: 0 0 4.5rem;
+    }
+
+    .section {
+      padding: 3rem 1.6rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .section-alt {
+      background-color: var(--blush-card);
+      border-top: 1px solid rgba(107, 33, 44, 0.1);
+      border-bottom: 1px solid rgba(107, 33, 44, 0.1);
+    }
+
+    .hero-mobile {
+      position: relative;
+      height: 440px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: #fff;
+    }
+
+    .hero-mobile img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      filter: grayscale(100%) contrast(1.08) brightness(0.65);
+    }
+
+    .hero-mobile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--burgundy-dark) 0%, rgba(74, 20, 28, 0.25) 60%, transparent 100%);
+    }
+
+    .hero-mobile-text {
+      position: relative;
+      z-index: 2;
+    }
+
+    .bismillah {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--burgundy);
+      margin-bottom: 0.4rem;
+    }
+
+    .salam {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      margin-bottom: 1rem;
+    }
+
+    .intro-text {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .couple-block {
+      margin: 1.5rem 0;
+    }
+
+    .couple-name {
+      font-size: 2.7rem;
+      color: var(--burgundy);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .couple-nickname {
+      display: inline-block;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .couple-parents {
+      font-size: 0.85rem;
+      line-height: 1.65;
+      color: var(--text-dark);
+      margin-top: 0.3rem;
+    }
+
+    .amp-divider {
+      font-size: 2.8rem;
+      color: var(--burgundy);
+      margin: 0.8rem 0;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    .cd-box {
+      background: #fff;
+      border: 1px solid rgba(107, 33, 44, 0.16);
+      border-radius: 12px;
+      padding: 0.85rem 0.4rem;
+      box-shadow: 0 4px 12px rgba(107, 33, 44, 0.06);
+    }
+
+    .cd-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      display: block;
+      line-height: 1.1;
+    }
+
+    .cd-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-top: 0.25rem;
+      display: block;
+    }
+
+    .section-heading {
+      font-size: 2.4rem;
+      color: var(--burgundy);
+      font-weight: 400;
+      margin-bottom: 1.2rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .gallery-item {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 6px 16px rgba(107, 33, 44, 0.08);
+      aspect-ratio: 3 / 4;
+    }
+
+    .gallery-item.wide {
+      grid-column: span 2;
+      aspect-ratio: 4 / 5;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.04);
+    }
+
+    .event-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.5rem 1.25rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(107, 33, 44, 0.14);
+      box-shadow: 0 8px 22px rgba(107, 33, 44, 0.06);
+    }
+
+    .event-badge {
+      display: inline-block;
+      background: var(--blush);
+      color: var(--burgundy);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 50px;
+      margin-bottom: 0.7rem;
+    }
+
+    .event-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--burgundy-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .event-detail {
+      font-size: 0.86rem;
+      line-height: 1.65;
+      color: var(--text-dark);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.65rem 1.4rem;
+      border: 1.5px solid var(--burgundy);
+      color: var(--burgundy);
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--burgundy);
+      color: #fff;
+    }
+
+    /* Tanda Ucapan Box */
+    .wish-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.4rem 1.2rem;
+      border: 1px solid rgba(107, 33, 44, 0.15);
+      text-align: left;
+    }
+
+    .wish-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--burgundy);
+      margin-bottom: 0.35rem;
+    }
+
+    .wish-input,
+    .wish-textarea,
+    .wish-select {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid #d5bcc0;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      background: #fff;
+      margin-bottom: 0.85rem;
+    }
+
+    .wish-textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .wish-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .btn-wa-wish {
+      background: #fff;
+      color: var(--burgundy);
+      border: 1.5px solid var(--burgundy);
+      padding: 0.75rem 1.4rem;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      width: 100%;
+    }
+
+    .btn-wa-wish:hover {
+      background: var(--blush);
+    }
+
+    .wish-list {
+      margin-top: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      text-align: left;
+    }
+
+    .wish-item {
+      background: #fff;
+      border-radius: 12px;
+      padding: 0.95rem 1rem;
+      border: 1px solid rgba(107, 33, 44, 0.12);
+      box-shadow: 0 4px 12px rgba(107, 33, 44, 0.04);
+    }
+
+    .wish-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .wish-sender {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--burgundy-dark);
+    }
+
+    .wish-attendance {
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: var(--blush);
+      color: var(--burgundy);
+      padding: 0.2rem 0.6rem;
+      border-radius: 50px;
+      white-space: nowrap;
+    }
+
+    .wish-message {
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: var(--text-dark);
+    }
+
+    #music-widget {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--burgundy-dark);
+      color: #fff;
+      border-radius: 50px;
+      padding: 0.45rem 0.95rem 0.45rem 0.55rem;
+      box-shadow: 0 6px 18px rgba(74, 20, 28, 0.35);
+      z-index: 40;
+      display: none;
+      align-items: center;
+      gap: 0.55rem;
+      max-width: 265px;
+    }
+
+    #music-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--burgundy-light);
+      color: #fff;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .music-info {
+      font-size: 0.72rem;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-title {
+      font-weight: 600;
+      display: block;
+    }
+
+    .music-artist {
+      color: #f3dcd9;
+      font-size: 0.67rem;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-wrapper">
+    <!-- Left Showcase (Desktop) -->
+    <aside class="left-showcase">
+      <img class="bg-photo" src="foto2.jpeg" alt="Septya & Esa">
+      <div class="left-overlay"></div>
+      <div class="left-content">
+        <p class="subtitle">The Wedding of</p>
+        <h1 class="font-script">Septya &amp; Esa</h1>
+        <p class="date-label">MINGGU, 27 DESEMBER 2026</p>
+      </div>
+    </aside>
+
+    <!-- Right / Mobile Container -->
+    <main class="right-panel">
+
+      <!-- COVER / ENVELOPE -->
+      <section id="cover-screen">
+        <img class="cover-bg-img" src="foto3.jpeg" alt="Background Septya & Esa">
+        <div class="cover-bg-overlay"></div>
+
+        <div class="cover-header">
+          <p>The Wedding of</p>
+          <h2 class="font-script">Septya &amp; Esa</h2>
+        </div>
+
+        <div class="envelope-container">
+          <span class="deco-butterfly-left">🦋</span>
+          <span class="deco-butterfly-right">🦋</span>
+          <div class="envelope-flap-top"></div>
+          <div class="envelope-back"></div>
+
+          <div class="photo-card">
+            <img src="foto1.jpeg" alt="Septya & Esa">
+          </div>
+
+          <div class="envelope-front-left"></div>
+          <div class="envelope-front-right"></div>
+          <div class="wax-seal">S&amp;E</div>
+          <span class="deco-flower-bottom">🌸</span>
+        </div>
+
+        <div class="guest-box">
+          <p class="kepada">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+          <h3 id="guest-name">Tamu Undangan</h3>
+          <button class="btn-open" id="open-btn" type="button">
+            ✉️ Buka Undangan
+          </button>
+        </div>
+      </section>
+
+      <!-- MAIN CONTENT -->
+      <div id="main-content">
+        <!-- Hero Mobile -->
+        <div class="hero-mobile">
+          <img src="foto2.jpeg" alt="Septya & Esa">
+          <div class="hero-mobile-text">
+            <p style="font-size:0.85rem; letter-spacing:2px; margin-bottom:0.3rem;">THE WEDDING OF</p>
+            <h2 class="font-script" style="font-size:3.2rem; font-weight:400; line-height:1.1;">Septya &amp; Esa</h2>
+            <p style="font-size:0.85rem; margin-top:0.4rem;">26 – 27 Desember 2026</p>
+          </div>
+        </div>
+
+        <!-- Mempelai -->
+        <section class="section">
+          <p class="bismillah">Bismillahirrahmanirrahim</p>
+          <p class="salam">Assalamu ’alaikum Warahmatullahi Wabarakatuh</p>
+          <p class="intro-text">
+            Seraya tengadah jemari dalam harapan kasih Illahi, teriring Ridho Allah Yang Maha Pengasih dan Maha Penyayang. Ya Allah, izinkan untuk menyatukan langkah putra putri kami:
+          </p>
+
+          <div class="couple-block">
+            <div class="couple-name font-script">Septya Heti Heryanti</div>
+            <div class="couple-nickname">Septya</div>
+            <p class="couple-parents">
+              Putri Pertama dari Bpk. Heriyanto / Jimi &amp; Ibu Fitri (Ibu Kandung)<br>
+              (Ibu Imas Mawati / Mamah Jaki / Ibu Sambung)
+            </p>
+          </div>
+
+          <div class="amp-divider font-script">&amp;</div>
+
+          <div class="couple-block">
+            <div class="couple-name font-script">Muhamad Esa</div>
+            <div class="couple-nickname">Esa</div>
+            <p class="couple-parents">
+              Putra Pertama dari Bpk. Didin Wahidin &amp; Ibu Dedeh Hermawati
+            </p>
+          </div>
+
+          <!-- Countdown ke Akad Nikah: 27 Des 2026 08:00 WIB -->
+          <div class="countdown-grid" id="countdown">
+            <div class="cd-box"><span class="cd-num" id="cd-days">00</span><span class="cd-label">Hari</span></div>
+            <div class="cd-box"><span class="cd-num" id="cd-hours">00</span><span class="cd-label">Jam</span></div>
+            <div class="cd-box"><span class="cd-num" id="cd-mins">00</span><span class="cd-label">Menit</span></div>
+            <div class="cd-box"><span class="cd-num" id="cd-secs">00</span><span class="cd-label">Detik</span></div>
+          </div>
+        </section>
+
+        <!-- Galeri Foto -->
+        <section class="section section-alt">
+          <h2 class="section-heading font-script">Momen Bahagia</h2>
+          <div class="gallery-grid">
+            <div class="gallery-item wide">
+              <img src="foto2.jpeg" alt="Septya & Esa - Adat Hitam Emas">
+            </div>
+            <div class="gallery-item">
+              <img src="foto1.jpeg" alt="Septya & Esa - Potret Berdampingan">
+            </div>
+            <div class="gallery-item">
+              <img src="foto3.jpeg" alt="Septya & Esa - Nuansa Klasik">
+            </div>
+          </div>
+        </section>
+
+        <!-- Rangkaian Acara -->
+        <section class="section">
+          <h2 class="section-heading font-script">Rangkaian Acara</h2>
+
+          <div class="event-card">
+            <span class="event-badge">Siraman Rohani</span>
+            <h3 class="event-title">Sabtu Malam Minggu, 26 Desember 2026</h3>
+            <p class="event-detail">
+              • Penceramah: Arjuna Muda<br>
+              • Qori: Ust. Ade Abdurahman
+            </p>
+          </div>
+
+          <div class="event-card">
+            <span class="event-badge">Akad Nikah</span>
+            <h3 class="event-title">Minggu, 27 Desember 2026</h3>
+            <p class="event-detail">
+              Pukul 08.00 WIB<br>
+              Bertempat di Kediaman Mempelai Wanita
+            </p>
+          </div>
+
+          <div class="event-card">
+            <span class="event-badge">Resepsi Pernikahan</span>
+            <h3 class="event-title">Sabtu – Minggu, 26–27 Desember 2026</h3>
+            <p class="event-detail">
+              (17–18 Rajab 1448 H)<br>
+              Pukul 09.00 WIB s/d Selesai<br><br>
+              <strong>Lokasi:</strong><br>
+              Kp. Cibarengkok RT.11 RW.04<br>
+              Desa Sumur Batu, Kec. Babakan Madang, Kab. Bogor
+            </p>
+            <a
+              class="btn-outline"
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://maps.app.goo.gl/yZy3WQ3uAWAuihgEA"
+            >
+              📍 Buka Google Maps
+            </a>
+          </div>
+        </section>
+
+        <!-- Tanda Ucapan -->
+        <section class="section section-alt">
+          <h2 class="section-heading font-script">Tanda Ucapan</h2>
+          <p class="intro-text" style="margin-bottom:1rem;">
+            Sampaikan doa restu dan ucapan terbaik untuk Septya &amp; Esa.
+          </p>
+
+          <form class="wish-box" id="wish-form">
+            <label class="wish-label" for="wish-name">Nama Anda:</label>
+            <input id="wish-name" class="wish-input" type="text" placeholder="Contoh: Arifin &amp; Istri" required>
+
+            <label class="wish-label" for="wish-attendance">Konfirmasi Kehadiran:</label>
+            <select id="wish-attendance" class="wish-select">
+              <option value="Hadir">Hadir</option>
+              <option value="Masih Ragu">Masih Ragu</option>
+              <option value="Berhalangan Hadir">Berhalangan Hadir</option>
+            </select>
+
+            <label class="wish-label" for="wish-message">Ucapan &amp; Doa:</label>
+            <textarea id="wish-message" class="wish-textarea" placeholder="Tulis ucapan dan doa restu untuk kedua mempelai..." required></textarea>
+
+            <div class="wish-actions">
+              <button class="btn-open" id="submit-wish-btn" type="submit" style="width:100%; justify-content:center;">
+                💌 Kirim Ucapan
+              </button>
+              <button class="btn-wa-wish" id="send-wa-wish-btn" type="button">
+                💬 Kirim Ucapan ke WA Mempelai
+              </button>
+            </div>
+          </form>
+
+          <div class="wish-list" id="wish-list"></div>
+        </section>
+
+        <!-- Penutup -->
+        <section class="section">
+          <p class="intro-text" style="margin-bottom:0.8rem;">
+            Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i, kami ucapkan terima kasih.
+          </p>
+          <p class="salam" style="margin-bottom:1.2rem;">Wassalamu ’alaikum Warahmatullahi Wabarakatuh</p>
+          <p style="font-size:0.82rem; color:var(--text-muted);">Kami yang berbahagia,</p>
+          <p class="couple-parents" style="margin-top:0.3rem;">
+            Kel. Bpk. Heriyanto / Jimi &amp; Ibu Fitri<br>
+            Kel. Bpk. Didin Wahidin &amp; Ibu Dedeh Hermawati
+          </p>
+          <div class="font-script" style="font-size:2.6rem; color:var(--burgundy); margin-top:1rem;">
+            Septya &amp; Esa
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Widget Musik Latar -->
+  <div id="music-widget">
+    <button id="music-btn" type="button" title="Putar/Jeda Musik">🔊</button>
+    <div class="music-info">
+      <span class="music-title">Happiest Girl</span>
+      <span class="music-artist">Stephen Dawes</span>
+    </div>
+  </div>
+
+  <audio id="bg-music" loop preload="auto">
+    <source src="happiest-girl.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const guestParam = params.get("to");
+    const guestEl = document.getElementById("guest-name");
+    const wishNameInput = document.getElementById("wish-name");
+
+    if (guestParam && guestParam.trim() !== "") {
+      const cleanGuest = guestParam.trim();
+      guestEl.textContent = cleanGuest;
+      wishNameInput.value = cleanGuest;
+    }
+
+    const coverScreen = document.getElementById("cover-screen");
+    const openBtn = document.getElementById("open-btn");
+    const musicWidget = document.getElementById("music-widget");
+    const musicBtn = document.getElementById("music-btn");
+    const bgMusic = document.getElementById("bg-music");
+    let isPlaying = false;
+
+    openBtn.addEventListener("click", () => {
+      coverScreen.classList.add("opened");
+      musicWidget.style.display = "flex";
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        musicBtn.textContent = "🔊";
+      }).catch(() => {
+        isPlaying = false;
+        musicBtn.textContent = "🔇";
+      });
+    });
+
+    musicBtn.addEventListener("click", () => {
+      if (isPlaying) {
+        bgMusic.pause();
+        isPlaying = false;
+        musicBtn.textContent = "🔇";
+      } else {
+        bgMusic.play();
+        isPlaying = true;
+        musicBtn.textContent = "🔊";
+      }
+    });
+
+    const targetDate = new Date("2026-12-27T08:00:00+07:00").getTime();
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, targetDate - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Tanda Ucapan
+    const wishForm = document.getElementById("wish-form");
+    const wishAttendanceInput = document.getElementById("wish-attendance");
+    const wishMessageInput = document.getElementById("wish-message");
+    const wishListEl = document.getElementById("wish-list");
+    const sendWaWishBtn = document.getElementById("send-wa-wish-btn");
+
+    const STORAGE_KEY = "septya_esa_wishes_v1";
+
+    const defaultWishes = [
+      {
+        name: "Keluarga Besar",
+        attendance: "Hadir",
+        message: "Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fi khair. Semoga sakinah, mawaddah, warahmah."
+      }
+    ];
+
+    function getWishes() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return defaultWishes;
+        const parsed = JSON.parse(saved);
+        return Array.isArray(parsed) && parsed.length ? parsed : defaultWishes;
+      } catch {
+        return defaultWishes;
+      }
+    }
+
+    function saveWishes(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch {}
+    }
+
+    function renderWishes() {
+      const wishes = getWishes();
+      wishListEl.innerHTML = "";
+      wishes.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "wish-item";
+
+        const header = document.createElement("div");
+        header.className = "wish-item-header";
+
+        const sender = document.createElement("span");
+        sender.className = "wish-sender";
+        sender.textContent = item.name;
+
+        const badge = document.createElement("span");
+        badge.className = "wish-attendance";
+        badge.textContent = item.attendance;
+
+        const msg = document.createElement("p");
+        msg.className = "wish-message";
+        msg.textContent = item.message;
+
+        header.appendChild(sender);
+        header.appendChild(badge);
+        card.appendChild(header);
+        card.appendChild(msg);
+        wishListEl.appendChild(card);
+      });
+    }
+
+    renderWishes();
+
+    wishForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = wishNameInput.value.trim();
+      const attendance = wishAttendanceInput.value;
+      const message = wishMessageInput.value.trim();
+
+      if (!name || !message) return;
+
+      const updated = [{ name, attendance, message }, ...getWishes()];
+      saveWishes(updated);
+      renderWishes();
+
+      wishMessageInput.value = "";
+      const btn = document.getElementById("submit-wish-btn");
+      btn.textContent = "✅ Ucapan Terkirim!";
+      setTimeout(() => {
+        btn.textContent = "💌 Kirim Ucapan";
+      }, 2200);
+    });
+
+    sendWaWishBtn.addEventListener("click", () => {
+      const name = wishNameInput.value.trim() || "Tamu Undangan";
+      const attendance = wishAttendanceInput.value;
+      const message = wishMessageInput.value.trim() || "Selamat menempuh hidup baru Septya & Esa, semoga samawa.";
+
+      const text =
+`Assalamu ’alaikum Warahmatullahi Wabarakatuh
+
+Tanda Ucapan untuk *Septya & Esa*:
+• Nama: *${name}*
+• Kehadiran: *${attendance}*
+• Ucapan & Doa: ${message}`;
+
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
