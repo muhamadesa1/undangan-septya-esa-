@@ -165,8 +165,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 20%;
-      opacity: 0.22;
+      object-position: center 15%;
+      opacity: 0.24;
       filter: grayscale(40%) contrast(1.05);
       pointer-events: none;
       z-index: 0;
@@ -545,6 +545,41 @@
       margin-bottom: 1.2rem;
     }
 
+    /* Love Story */
+    .story-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.5rem 1.25rem;
+      border: 1px solid rgba(107, 33, 44, 0.14);
+      box-shadow: 0 8px 22px rgba(107, 33, 44, 0.06);
+      text-align: center;
+    }
+
+    .story-block {
+      padding: 0.75rem 0;
+    }
+
+    .story-block + .story-block {
+      border-top: 1px dashed rgba(107, 33, 44, 0.18);
+      margin-top: 0.5rem;
+      padding-top: 1.15rem;
+    }
+
+    .story-chapter {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      margin-bottom: 0.45rem;
+    }
+
+    .story-desc {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: var(--text-dark);
+    }
+
+    /* Gallery Grid */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -631,6 +666,57 @@
       color: #fff;
     }
 
+    /* Amplop Digital */
+    .gift-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.6rem 1.25rem;
+      border: 1px solid rgba(107, 33, 44, 0.15);
+      box-shadow: 0 8px 22px rgba(107, 33, 44, 0.06);
+    }
+
+    .gift-panel {
+      display: none;
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px dashed rgba(107, 33, 44, 0.2);
+      text-align: left;
+    }
+
+    .gift-panel.show {
+      display: block;
+    }
+
+    .wallet-box {
+      background: var(--blush);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 0.8rem;
+      border: 1px solid rgba(107, 33, 44, 0.14);
+    }
+
+    .wallet-bank {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--burgundy);
+    }
+
+    .wallet-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--burgundy-dark);
+      margin: 0.2rem 0;
+    }
+
+    .wallet-holder {
+      font-size: 0.8rem;
+      color: var(--text-dark);
+      margin-bottom: 0.6rem;
+    }
+
     /* Tanda Ucapan Box */
     .wish-box {
       background: #fff;
@@ -677,10 +763,10 @@
       background: #fff;
       color: var(--burgundy);
       border: 1.5px solid var(--burgundy);
-      padding: 0.75rem 1.4rem;
+      padding: 0.7rem 1.3rem;
       border-radius: 50px;
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.25s ease;
@@ -689,6 +775,41 @@
 
     .btn-wa-wish:hover {
       background: var(--blush);
+    }
+
+    /* Link Generator Box */
+    .link-gen-box {
+      margin-top: 1rem;
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.3rem 1.2rem;
+      border: 1px solid rgba(107, 33, 44, 0.15);
+      text-align: left;
+    }
+
+    .link-gen-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      margin-bottom: 0.25rem;
+    }
+
+    .link-gen-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+      line-height: 1.5;
+    }
+
+    .link-preview {
+      font-size: 0.75rem;
+      word-break: break-all;
+      background: var(--blush);
+      padding: 0.65rem 0.75rem;
+      border-radius: 8px;
+      color: var(--burgundy-dark);
+      margin-bottom: 0.75rem;
     }
 
     .wish-list {
@@ -793,7 +914,7 @@
   <div class="app-wrapper">
     <!-- Left Showcase (Desktop) -->
     <aside class="left-showcase">
-      <img class="bg-photo" src="foto2.jpeg" alt="Septya & Esa">
+      <img class="bg-photo" src="foto3.jpeg" alt="Septya & Esa">
       <div class="left-overlay"></div>
       <div class="left-content">
         <p class="subtitle">The Wedding of</p>
@@ -807,7 +928,7 @@
 
       <!-- COVER / ENVELOPE -->
       <section id="cover-screen">
-        <img class="cover-bg-img" src="foto3.jpeg" alt="Background Septya & Esa">
+        <img class="cover-bg-img" src="foto2.jpeg" alt="Background Septya & Esa">
         <div class="cover-bg-overlay"></div>
 
         <div class="cover-header">
@@ -888,8 +1009,35 @@
           </div>
         </section>
 
-        <!-- Galeri Foto -->
+        <!-- Love Story -->
         <section class="section section-alt">
+          <h2 class="section-heading font-script">Love Story</h2>
+          <div class="story-card">
+            <div class="story-block">
+              <h3 class="story-chapter">Awal Cerita</h3>
+              <p class="story-desc">
+                Berawal dari pertemuan sederhana, kami saling mengenal dan mulai berbagi banyak cerita. Tanpa disadari, kebersamaan itu tumbuh menjadi rasa nyaman yang semakin kuat dari hari ke hari.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <h3 class="story-chapter">Lamaran</h3>
+              <p class="story-desc">
+                Dengan niat yang tulus dan restu keluarga, kami memutuskan untuk melangkah ke tahap yang lebih serius. Momen lamaran menjadi awal dari perjalanan baru yang penuh harapan dan doa baik.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <h3 class="story-chapter">Pernikahan</h3>
+              <p class="story-desc">
+                Kini kami sampai pada hari yang kami nantikan, hari di mana dua hati dipersatukan dalam ikatan suci pernikahan. Semoga langkah ini menjadi awal kehidupan baru yang penuh cinta, kebahagiaan, dan keberkahan.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Galeri Foto -->
+        <section class="section">
           <h2 class="section-heading font-script">Momen Bahagia</h2>
           <div class="gallery-grid">
             <div class="gallery-item wide">
@@ -901,11 +1049,20 @@
             <div class="gallery-item">
               <img src="foto3.jpeg" alt="Septya & Esa - Nuansa Klasik">
             </div>
+            <div class="gallery-item">
+              <img src="foto4.jpg" alt="Septya & Esa - Potret Adat Berdiri & Bersimpuh">
+            </div>
+            <div class="gallery-item">
+              <img src="foto5.jpeg" alt="Septya & Esa - Potret Adat Duduk Bersama">
+            </div>
+            <div class="gallery-item wide">
+              <img src="foto6.jpeg" alt="Septya & Esa - Potret Siluet Cahaya">
+            </div>
           </div>
         </section>
 
         <!-- Rangkaian Acara -->
-        <section class="section">
+        <section class="section section-alt">
           <h2 class="section-heading font-script">Rangkaian Acara</h2>
 
           <div class="event-card">
@@ -947,6 +1104,41 @@
           </div>
         </section>
 
+        <!-- Amplop Digital -->
+        <section class="section">
+          <h2 class="section-heading font-script">Amplop Digital</h2>
+          <div class="gift-card">
+            <p class="intro-text" style="margin-bottom:1.2rem;">
+              Doa restu Anda merupakan karunia yang sangat berarti bagi kami, dan jika memberi adalah ungkapan tanda kasih, Anda dapat memberi kado secara cashless.
+            </p>
+            <button class="btn-open" id="toggle-gift-btn" type="button">
+              🎁 Klik Disini
+            </button>
+
+            <div class="gift-panel" id="gift-panel">
+              <!-- GANTI data rekening/e-wallet 1 di bawah ini -->
+              <div class="wallet-box">
+                <div class="wallet-bank">Bank / E-Wallet 1</div>
+                <div class="wallet-num" id="rek-1">1234567890</div>
+                <div class="wallet-holder">a.n. Septya Heti Heryanti</div>
+                <button class="btn-wa-wish copy-rek-btn" type="button" data-rek="1234567890">
+                  📋 Salin Nomor
+                </button>
+              </div>
+
+              <!-- GANTI data rekening/e-wallet 2 di bawah ini -->
+              <div class="wallet-box" style="margin-bottom:0;">
+                <div class="wallet-bank">Bank / E-Wallet 2</div>
+                <div class="wallet-num" id="rek-2">0987654321</div>
+                <div class="wallet-holder">a.n. Muhamad Esa</div>
+                <button class="btn-wa-wish copy-rek-btn" type="button" data-rek="0987654321">
+                  📋 Salin Nomor
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- Tanda Ucapan -->
         <section class="section section-alt">
           <h2 class="section-heading font-script">Tanda Ucapan</h2>
@@ -956,7 +1148,7 @@
 
           <form class="wish-box" id="wish-form">
             <label class="wish-label" for="wish-name">Nama Anda:</label>
-            <input id="wish-name" class="wish-input" type="text" placeholder="Contoh: Arifin &amp; Istri" required>
+            <input id="wish-name" class="wish-input" type="text" placeholder="Contoh: Neng/nisa &amp; patner" required>
 
             <label class="wish-label" for="wish-attendance">Konfirmasi Kehadiran:</label>
             <select id="wish-attendance" class="wish-select">
@@ -979,6 +1171,25 @@
           </form>
 
           <div class="wish-list" id="wish-list"></div>
+
+          <!-- Generator Link Undangan per Tamu -->
+          <div class="link-gen-box">
+            <div class="link-gen-title">Buat Link Undangan Tamu</div>
+            <p class="link-gen-sub">
+              Masukkan nama tamu (boleh pakai tanda <code>/</code> atau <code>&amp;</code>), lalu salin link atau teks WA-nya.
+            </p>
+            <label class="wish-label" for="link-guest-input">Nama Tamu:</label>
+            <input id="link-guest-input" class="wish-input" type="text" placeholder="Contoh: Neng/nisa &amp; patner">
+            <div class="link-preview" id="link-guest-preview">Link akan muncul di sini...</div>
+            <div class="wish-actions">
+              <button class="btn-wa-wish" id="copy-guest-link-btn" type="button">
+                🔗 Salin Link Tamu
+              </button>
+              <button class="btn-wa-wish" id="copy-guest-wa-btn" type="button">
+                📋 Salin Pesan Lengkap WA
+              </button>
+            </div>
+          </div>
         </section>
 
         <!-- Penutup -->
@@ -1019,10 +1230,26 @@
     const guestEl = document.getElementById("guest-name");
     const wishNameInput = document.getElementById("wish-name");
 
+    function safeDecodeGuest(raw) {
+      let val = raw.trim();
+      for (let i = 0; i < 2; i++) {
+        try {
+          const decoded = decodeURIComponent(val);
+          if (decoded === val) break;
+          val = decoded;
+        } catch {
+          break;
+        }
+      }
+      return val.replace(/\+/g, " ");
+    }
+
     if (guestParam && guestParam.trim() !== "") {
-      const cleanGuest = guestParam.trim();
-      guestEl.textContent = cleanGuest;
-      wishNameInput.value = cleanGuest;
+      const cleanGuest = safeDecodeGuest(guestParam);
+      if (cleanGuest) {
+        guestEl.textContent = cleanGuest;
+        wishNameInput.value = cleanGuest;
+      }
     }
 
     const coverScreen = document.getElementById("cover-screen");
@@ -1073,6 +1300,29 @@
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
+
+    // Amplop Digital Toggle & Salin Nomor
+    const toggleGiftBtn = document.getElementById("toggle-gift-btn");
+    const giftPanel = document.getElementById("gift-panel");
+    toggleGiftBtn.addEventListener("click", () => {
+      giftPanel.classList.toggle("show");
+    });
+
+    document.querySelectorAll(".copy-rek-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const rek = btn.getAttribute("data-rek") || "";
+        try {
+          await navigator.clipboard.writeText(rek);
+          const original = btn.textContent;
+          btn.textContent = "✅ Nomor Tersalin!";
+          setTimeout(() => {
+            btn.textContent = original;
+          }, 2000);
+        } catch {
+          alert("Gagal menyalin otomatis.");
+        }
+      });
+    });
 
     // Tanda Ucapan
     const wishForm = document.getElementById("wish-form");
@@ -1174,6 +1424,81 @@ Tanda Ucapan untuk *Septya & Esa*:
 • Ucapan & Doa: ${message}`;
 
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    });
+
+    // Generator Link Undangan Tamu (?to=...)
+    const linkGuestInput = document.getElementById("link-guest-input");
+    const linkGuestPreview = document.getElementById("link-guest-preview");
+    const copyGuestLinkBtn = document.getElementById("copy-guest-link-btn");
+    const copyGuestWaBtn = document.getElementById("copy-guest-wa-btn");
+
+    const baseUrl = window.location.origin + window.location.pathname;
+
+    function formatGuestParamValue(rawName) {
+      return encodeURIComponent(rawName.trim())
+        .replace(/%2F/gi, "/")
+        .replace(/%26/gi, "%2526");
+    }
+
+    function buildGuestInvite(rawName) {
+      const cleanName = rawName.trim() || "Tamu Undangan";
+      const encodedTo = formatGuestParamValue(cleanName);
+      const url = `${baseUrl}?to=${encodedTo}`;
+      const waText =
+`Assalamu ’alaikum Warahmatullahi Wabarakatuh
+
+Kepada Yth. Bapak/Ibu/Saudara/i
+*${cleanName}*
+
+Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:
+
+*Septya Heti Heryanti & Muhamad Esa*
+
+📅 *26 – 27 Desember 2026*
+📍 *Kp. Cibarengkok RT.11 RW.04, Desa Sumur Batu, Kec. Babakan Madang, Kab. Bogor*
+🗺️ *Google Maps:* https://maps.app.goo.gl/yZy3WQ3uAWAuihgEA
+
+Buka undangan digital:
+${url}
+
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+
+Wassalamu ’alaikum Warahmatullahi Wabarakatuh`;
+      return { url, waText };
+    }
+
+    function refreshGuestLink() {
+      const { url } = buildGuestInvite(linkGuestInput.value);
+      linkGuestPreview.textContent = url;
+    }
+
+    refreshGuestLink();
+    linkGuestInput.addEventListener("input", refreshGuestLink);
+
+    copyGuestLinkBtn.addEventListener("click", async () => {
+      const { url } = buildGuestInvite(linkGuestInput.value);
+      try {
+        await navigator.clipboard.writeText(url);
+        copyGuestLinkBtn.textContent = "✅ Link Tamu Tersalin!";
+        setTimeout(() => {
+          copyGuestLinkBtn.textContent = "🔗 Salin Link Tamu";
+        }, 2200);
+      } catch {
+        alert("Gagal menyalin otomatis, silakan salin link secara manual.");
+      }
+    });
+
+    copyGuestWaBtn.addEventListener("click", async () => {
+      const { waText } = buildGuestInvite(linkGuestInput.value);
+      try {
+        await navigator.clipboard.writeText(waText);
+        copyGuestWaBtn.textContent = "✅ Pesan WA Tersalin!";
+        setTimeout(() => {
+          copyGuestWaBtn.textContent = "📋 Salin Pesan Lengkap WA";
+        }, 2200);
+      } catch {
+        alert("Gagal menyalin otomatis, silakan salin pesan secara manual.");
+      }
     });
   </script>
 </body>
